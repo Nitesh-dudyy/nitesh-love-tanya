@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Love 💖</title>
+
+<style>
+#envelopeBox {
+    display: none;
+    margin-top: 30px;
+}
+
+.envelope {
+    width: 1000px;
+    height: 150px;
+    background: #ff4d6d;
+    position: relative;
+    margin: auto;
+    border-radius: 10px;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+/* Envelope flap */
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: #ff1e4d;
+    clip-path: polygon(0 0, 50% 60%, 100% 0);
+    transition: 0.8s;
+}
+
+/* Letter inside */
+.letter {
+    background: white;
+    color: black;
+    padding: 20px;
+    position: absolute;
+    bottom: -150px;
+    width: 100%;
+    height: 100%;
+    transition: 1s;
+    text-align: center;
+    font-size: 16px;
+}
+
+/* Open animation */
+.envelope.open::before {
+    transform: rotateX(180deg);
+}
+
+.envelope.open .letter {
+    bottom: 0;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+<audio id="bgMusic" src="love.mp3" loop></audio>
+
+
+.container {
+    padding: 80px 20px;
+}
+
+h1 {
+    font-size: 45px;
+}
+
+p {
+    font-size: 22px;
+    max-width: 700px;
+    margin: auto;
+}
+
+button {
+    padding: 15px 40px;
+    font-size: 20px;
+    border: none;
+    border-radius: 50px;
+    background: white;
+    color: #ff4d6d;
+    cursor: pointer;
+    margin: 10px;
+    position: relative;
+}
+
+button:hover {
+    background: #ffe4ec;
+}
+
+#valentineSection {
+    display: none;
+}
+
+/* Photo Gallery */
+.photo-gallery {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.photo-gallery img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    transition: 0.3s;
+}
+
+.photo-gallery img:hover {
+    transform: scale(1.1);
+}
+
+/* Fireworks Canvas */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="container" id="mainPage">
+    <h1>My Love 💕</h1>
+    <p>
+        Heyy Meri pyariiii pagal..!!! <br>
+        Thank you for coming into my life. As you know our milna was a coincidence but yr phela coincidence hai jisss s itna khus hu.. . You mean a complete 🌍 to me. 
+        You made my world brighter, my ❤️ happier, and my days more beautiful.  
+        I am grateful for every moment with you.  
+        You are my favorite person and my forever wish. <br>
+        Bhale hi apne bich ladai bhot hoti hai, m kaffi baar tera mood kharab kr deta hu or kaffi baar rula bhi deta hu but veryyy sorry for that😔 I am trying to change my self for you and to be best version for you . Kll rose day that pr m 🌹 nhi de paya but I promise that terko hamesa m rose ki trah sambhal kr rakhu gaa and teri hamesha hr khuwais puri kru ga..
+<br> Kuch kahena tha tumse.. 
+<br> Tum sunna Chaogi kya..!!
+<br> Zindgi ek chotta sa safar hai ..(
+<br> Tum mere saath chalna chaogi kya..
+<br> Or jab mujhe kabhi neend na aaye...
+<br> To tum mujhe apnii gaud me sulao gi kya..🥹
+<br> Wase to mene gawaya hai har apni pyarii chij ko...
+<br> Tum fir bhi...🫵🥹 vo pyarii chij bna chao gi kya...💍??
+
+<br> I LOVEE YOU SOOOO MUCHHHHHH🌹❤️😘
+    </p>
+
+    <button onclick="showValentine()">Click Here</button>
+</div>
+
+<div id="valentineSection">
+    <h1>Will You Be My Valentine? 💘</h1>
+
+    <!-- YOUR PHOTOS -->
+    <div class="photo-gallery">
+        <img src="photo1.jpeg">
+        <img src="photo2.jpeg">
+        <img src="yourphoto.jpg.jpeg">
+    </div>
+<button onclick="yesClicked()">YES 💖</button>
+<button id="noBtn">NO 😢</button>
+
+<div id="envelopeBox">
+    <div class="envelope">
+        <div class="letter">
+            <p>My Love ❤️<br><br>
+            You are the best thing that ever happened to me.  
+            I promise to love you today, tomorrow, and forever.  
+            Happy Purpose Day 💖</p>
+        </div>
+    </div>
+</div>
+
+
+   </div>
+
+<audio id="heartbeat" src="heartbeat.mp3"></audio>
+
+<script>
+// Show Valentine Page
+function showValentine() {
+    document.getElementById("mainPage").style.display = "none";
+    document.getElementById("valentineSection").style.display = "block";
+     
+    document.getElementById("bgMusic").pause();
+
+
+    let beat = document.getElementById("heartbeat");
+    beat.loop = true;
+    beat.play();
+}
+function yesClicked() {
+    startFireworks(); // your fireworks
+    document.getElementById("envelopeBox").style.display = "block";
+
+    let env = document.querySelector(".envelope");
+    setTimeout(() => {
+        env.classList.add("open");
+    }, 500);
+}
+
+
+// NO Button Runs Away
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", () => {
+    let x = Math.random() * (window.innerWidth - 150);
+    let y = Math.random() * (window.innerHeight - 100);
+
+    noBtn.style.position = "absolute";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+// Fireworks Animation
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+function startFireworks() {
+    setInterval(() => {
+        for (let i = 0; i < 150; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                vx: (Math.random() - 0.5) * 6,
+                vy: (Math.random() - 0.5) * 6,
+                life: 100
+            });
+        }
+    }, 500);
+}
+
+function animate() {
+    requestAnimationFrame(animate);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach((p, i) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life--;
+
+        ctx.fillStyle = "yellow";
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (p.life <= 0) particles.splice(i, 1);
+    });
+}
+
+animate();
+</script>
+
+</body>
+</html>
